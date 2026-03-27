@@ -1,0 +1,7 @@
+# runi configuration
+
+# Root directory to scan
+root = "/Users/yourname/Data"
+
+# File pattern to search
+pattern = "command.txt"

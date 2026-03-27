@@ -1,0 +1,34 @@
+[project]
+name = "runi-cli"
+version = "0.1.0"
+description = "Harvest and search knowledge from plain text"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "platformdirs>=4.9.4",
+]
+
+[project.scripts]
+runi = "runi.cli:main"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/runi"]
+include = ["src/runi/config_default.toml"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.5.1",
+]
