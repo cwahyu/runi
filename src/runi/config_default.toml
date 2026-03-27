@@ -1,7 +1,31 @@
 # runi configuration
+#
+# runi scans files and extracts useful lines (entries) from them.
+# You can control where it looks and what files it reads.
 
-# Root directory to scan
+# Root directory to scan (recursive)
+# Example:
+# root = "/Users/yourname/Data"
 root = "/Users/yourname/Data"
 
-# File pattern to search
+
+# File patterns to search (glob style)
+#
+# You can use:
+# - exact filename:
+#     "command.txt"
+#
+# glob patterns (supported by Python Path.rglob)
+#     "*.txt"
+#     "*.md"
+#
+# - multiple patterns:
+#     ["command.txt", "thought.txt"]
+#     ["*.txt", "*.md"]
+#
+# Notes:
+# - Patterns are recursive (using rglob)
+# - All matched files will be scanned
+# - Duplicate lines are automatically removed
+#
 pattern = "command.txt"

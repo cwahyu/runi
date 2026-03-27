@@ -44,3 +44,15 @@ def load_config() -> dict:
 
     with open(config_file, "rb") as f:
         return tomllib.load(f)
+
+
+def get_patterns(config: dict) -> list[str]:
+    pattern = config.get("pattern", "command.txt")
+
+    if isinstance(pattern, str):
+        return [pattern]
+
+    if isinstance(pattern, list):
+        return pattern
+
+    raise ValueError("pattern must be string or list of strings")
