@@ -24,3 +24,23 @@ def read_lines(files: List[Path]) -> List[str]:
             print(f"⚠️ Failed to read {file}: {e}")
 
     return entries
+
+
+def scan_stats(root, patterns):
+    files = []
+
+    for pattern in patterns:
+        files.extend(root.rglob(pattern))
+
+    # optional: deduplicate
+    files = list(set(files))
+
+    total_size = 0
+
+    for f in files:
+        try:
+            total_size += f.stat().st_size
+        except Exception:
+            pass
+
+    return len(files), total_size
