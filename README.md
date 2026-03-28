@@ -1,10 +1,8 @@
 # runi
 
-**runi** is a lightweight CLI tool that turns your plain text into a fast,
-searchable command palette.
+**runi** is a lightweight CLI tool that turns your plain text into a fast, searchable command palette.
 
-It scans your files, extracts useful lines, and lets you recall them instantly
-in your terminal.
+It scans your files, extracts useful lines, and lets you recall them instantly in your terminal.
 
 ## Why runi?
 
