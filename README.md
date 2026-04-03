@@ -171,7 +171,7 @@ runi doctor
 
 ## Summary
 
-> runi turns scattered text into a usable, fast command memory.
+**runi** turns scattered text into a usable, fast command memory.
 
 ## Future ideas
 
