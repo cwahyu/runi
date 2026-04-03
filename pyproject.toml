@@ -1,15 +1,44 @@
 [project]
 name = "runi-cli"
 version = "0.1.0"
-description = "Harvest and search knowledge from plain text"
+description = "Search what you keep. Run what you need."
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-    "platformdirs>=4.9.4",
+dependencies = ["platformdirs>=4.9.4"]
+authors = [{ name = "Catur Wahyu" }]
+keywords = [
+    "cli",
+    "terminal",
+    "productivity",
+    "search",
+    "fzf",
+    "command-palette",
+    "developer-tools",
 ]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Topic :: Utilities",
+]
+
+[project.license]
+text = "MIT"
+
+[project.urls]
+Homepage = "https://github.com/cwahyu/runi"
+Repository = "https://github.com/cwahyu/runi"
+Issues = "https://github.com/cwahyu/runi/issues"
 
 [project.scripts]
 runi = "runi.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.uv]
 package = true
@@ -24,13 +53,5 @@ line-length = 88
 [tool.ruff.lint]
 select = ["E", "F", "I"]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [dependency-groups]
-dev = [
-    "pre-commit>=4.5.1",
-    "pytest>=9.0.2",
-    "pytest-cov>=7.1.0",
-]
+dev = ["pre-commit>=4.5.1", "pytest>=9.0.2", "pytest-cov>=7.1.0"]
