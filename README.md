@@ -1,8 +1,10 @@
 # runi
 
-**runi** is a lightweight CLI tool that turns your plain text into a fast, searchable command palette.
+> Search what you keep. Run what you need.
 
-It scans your files, extracts useful lines, and lets you recall them instantly in your terminal.
+**runi** turns your plain text into a fast, searchable command palette.
+
+It scans your files, extracts useful lines, and helps you recall them instantly in your terminal.
 
 ## Why runi?
 
@@ -27,7 +29,7 @@ But that often means:
 
 ## Concept
 
-- Your files = knowledge source
+- your files = knowledge source
 - runi = clean, curated index
 - fzf = interactive selection
 
@@ -67,34 +69,48 @@ runi harvest
 runi search git
 ```
 
-### Shortcut (recommended)
+### Shortcut
 
 ```bash
 runi git
 ```
 
-### Interactive selection
+## Recommended workflow
+
+Use runi together with fzf.
+
+Add this to your shell config:
 
 ```bash
-runi | fzf
+rf() {
+  local cmd
+  cmd=$(runi "$@" | fzf --query "$*" --height 40% --border)
+
+  if [[ -n "$cmd" ]]; then
+    print -z "$cmd"
+  fi
+}
 ```
 
-Or execute immediately:
+Now you can:
 
 ```bash
-runi | fzf | zsh
+rf
+rf git
+rf ruff src
 ```
 
-### Safer workflow (recommended)
+→ select with arrows
 
-```bash
-cmd=$(runi | fzf)
-print -z "$cmd"
-```
+→ inserted into your prompt
+
+→ edit if needed
+
+→ press Enter to run
 
 ## Configuration
 
-On first run, **runi** creates a config file:
+On first run, **runi** creates:
 
 ```text
 ~/.config/runi/config.toml
@@ -124,7 +140,7 @@ pattern = ["command.txt", "*.md"]
 
 ## Doctor
 
-Show config location:
+Show configuration and scan info:
 
 ```bash
 runi doctor
@@ -161,7 +177,7 @@ runi doctor
 
 - tagging
 - ranking by usage
-- preview integration with fzf
+- deeper fzf integration
 
 ## License
 
