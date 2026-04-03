@@ -18,17 +18,33 @@ def extract_tags(entry: str) -> Tuple[List[str], str]:
     return tags, remaining
 
 
-def search_entries(entries: List[str], keyword: str | None) -> List[str]:
+def search_entries(entries, keyword):
     if not keyword:
         return entries
 
-    keyword = keyword.lower()
+    terms = keyword.lower().split()
+    scored = []
 
-    result = []
     for e in entries:
         tags, text = extract_tags(e)
+        combined = (text + " " + " ".join(tags)).lower()
 
-        if keyword in text.lower() or any(keyword in t.lower() for t in tags):
-            result.append(e)
+        if all(term in combined for term in terms):
+            score = 0
 
-    return result
+            for term in terms:
+                if term in text.lower():
+                    score += 10
+
+                if text.lower().startswith(term):
+                    score += 20
+
+                if term in [t.lower() for t in tags]:
+                    score += 15
+
+            scored.append((score, e))
+
+    # sort by score DESC
+    scored.sort(key=lambda x: x[0], reverse=True)
+
+    return [e for _, e in scored]
