@@ -10,6 +10,7 @@ from .core.harvest import harvest_entries
 from .core.printer import print_entries
 from .core.search import search_entries
 from .core.transform import transform_entries
+from .version import get_version
 
 
 def format_size(bytes_size: int) -> str:
@@ -28,6 +29,10 @@ def estimate_time(total_size_bytes: int) -> float:
 def main() -> None:
 
     argv = sys.argv[1:]
+
+    if "--version" in argv:
+        print(f"runi {get_version()}")
+        return
 
     KNOWN_COMMANDS = {"harvest", "search", "doctor"}
 
