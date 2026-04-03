@@ -9,6 +9,11 @@ wheels/
 # Virtual environments
 .venv
 
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+
 # local
 .DS_Store
 .gitlater
