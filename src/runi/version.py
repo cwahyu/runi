@@ -7,6 +7,7 @@ import tomllib
 
 
 def get_version() -> str:
+    """Return the installed version, falling back to pyproject.toml."""
     try:
         return importlib.metadata.version("runi-cli")
     except importlib.metadata.PackageNotFoundError:

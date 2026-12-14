@@ -4,6 +4,7 @@ from typing import List, Tuple
 
 
 def extract_tags(entry: str) -> Tuple[List[str], str]:
+    """Split leading "[tag]" markers into a tag list and remaining text."""
     tags = []
     remaining = entry.strip()
 
@@ -19,6 +20,10 @@ def extract_tags(entry: str) -> Tuple[List[str], str]:
 
 
 def search_entries(entries, keyword):
+    """Return entries matching every term, highest score first.
+
+    Scores text matches 10, prefix matches 20, and exact tag matches 15.
+    """
     if not keyword:
         return entries
 

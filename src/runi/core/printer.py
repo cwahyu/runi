@@ -4,6 +4,7 @@ from typing import List
 
 
 def strip_tags(entry: str) -> str:
+    """Remove leading "[tag]" markers from an entry."""
     remaining = entry.strip()
 
     while remaining.startswith("["):
@@ -16,5 +17,6 @@ def strip_tags(entry: str) -> str:
 
 
 def print_entries(entries: List[str]) -> None:
+    """Print entries one per line with tags stripped."""
     for e in entries:
         print(strip_tags(e))

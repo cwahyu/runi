@@ -11,14 +11,17 @@ APP_NAME = "runi"
 
 
 def get_config_dir() -> Path:
+    """Return the platform-specific config directory for runi."""
     return Path(user_config_dir(APP_NAME))
 
 
 def get_config_file() -> Path:
+    """Return the path to the user's config.toml."""
     return get_config_dir() / "config.toml"
 
 
 def ensure_config() -> Path:
+    """Create the default config file if missing and return its path."""
     config_dir = get_config_dir()
     config_file = get_config_file()
 
@@ -40,6 +43,7 @@ Please edit:
 
 
 def load_config() -> dict:
+    """Load the user config and return it as a dictionary."""
     config_file = ensure_config()
 
     with open(config_file, "rb") as f:
@@ -47,6 +51,7 @@ def load_config() -> dict:
 
 
 def get_patterns(config: dict) -> list[str]:
+    """Return the configured file patterns as a list."""
     pattern = config.get("pattern", "command.txt")
 
     if isinstance(pattern, str):

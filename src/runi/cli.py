@@ -14,6 +14,7 @@ from .version import get_version
 
 
 def format_size(bytes_size: int) -> str:
+    """Format a byte count as a human-readable size."""
     for unit in ["B", "KB", "MB", "GB"]:
         if bytes_size < 1024:
             return f"{bytes_size:.1f} {unit}"
@@ -22,12 +23,13 @@ def format_size(bytes_size: int) -> str:
 
 
 def estimate_time(total_size_bytes: int) -> float:
+    """Estimate read time in seconds at ~100 MB/sec."""
     # assume ~100 MB/sec read speed (very rough)
     return total_size_bytes / (100 * 1024 * 1024)
 
 
 def main() -> None:
-
+    """Run the CLI: harvest, transform, search, and print entries."""
     argv = sys.argv[1:]
 
     if "--version" in argv:

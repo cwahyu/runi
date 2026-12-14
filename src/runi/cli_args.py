@@ -4,6 +4,7 @@ import argparse
 
 
 def parse_args(argv=None) -> argparse.Namespace:
+    """Parse command-line arguments into a namespace."""
     parser = argparse.ArgumentParser(
         description="Harvest and search knowledge from plain text"
     )

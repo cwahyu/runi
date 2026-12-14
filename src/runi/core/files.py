@@ -27,6 +27,7 @@ def read_lines(files: List[Path]) -> List[str]:
 
 
 def scan_stats(root, patterns):
+    """Return the matched file count and their total size in bytes."""
     files = []
 
     for pattern in patterns:
