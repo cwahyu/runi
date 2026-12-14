@@ -17,4 +17,5 @@ htmlcov/
 # local
 .DS_Store
 .gitlater
+.opencode/
 local/
