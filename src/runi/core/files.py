@@ -10,7 +10,7 @@ def find_files(root: Path, pattern: str) -> List[Path]:
 
 
 def read_lines(files: List[Path]) -> List[str]:
-    """Read non-empty lines from files."""
+    """Read non-empty, non-comment lines from files."""
     entries: List[str] = []
 
     for file in files:
@@ -18,7 +18,7 @@ def read_lines(files: List[Path]) -> List[str]:
             with file.open("r", encoding="utf-8") as f:
                 for line in f:
                     clean = line.strip()
-                    if clean:
+                    if clean and not clean.startswith("#"):
                         entries.append(clean)
         except Exception as e:
             print(f"⚠️ Failed to read {file}: {e}")

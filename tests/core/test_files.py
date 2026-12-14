@@ -23,6 +23,15 @@ def test_read_lines(tmp_path: Path):
     assert lines == ["line1", "line2"]
 
 
+def test_read_lines_skips_comments(tmp_path: Path):
+    file = tmp_path / "a.txt"
+    file.write_text("line1\n# heading\n## sub\n\n   # indented\nkeep # inline\n")
+
+    lines = read_lines([file])
+
+    assert lines == ["line1", "keep # inline"]
+
+
 def test_find_files_no_match(tmp_path: Path):
     files = find_files(tmp_path, "*.txt")
     assert files == []

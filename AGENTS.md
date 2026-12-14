@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`runi` is a small Python CLI published as `runi-cli` (command: `runi`). It scans user-configured text files, extracts non-empty lines, and searches them with optional tags. Package code is in `src/runi` (`core/` holds pure pipeline functions); tests mirror it under `tests/`.
+`runi` is a small Python CLI published as `runi-cli` (command: `runi`). It scans user-configured text files, extracts non-empty lines (skipping lines that start with `#`, i.e. comments/headings), and searches them with optional tags. Package code is in `src/runi` (`core/` holds pure pipeline functions); tests mirror it under `tests/`.
 
 ## Commands
 

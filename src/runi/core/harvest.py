@@ -7,7 +7,7 @@ from .files import find_files, read_lines
 
 
 def harvest_entries(root: Path, patterns: List[str]) -> List[str]:
-    """Collect non-empty lines from files matching the given patterns."""
+    """Collect non-empty, non-comment lines from files matching the given patterns."""
     all_files = []
 
     for pattern in patterns:
