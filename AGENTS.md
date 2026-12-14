@@ -11,7 +11,7 @@
 - `uv run pre-commit run --all-files` — the full gate; runs ruff, file hygiene, then pytest. There is no CI job for tests/lint, only the release workflow.
 - `uv run runi doctor` — print the resolved config, matched file count, size, and a read-time estimate.
 
-`pyproject.toml` declares `requires-python >=3.10`, but `config.py` and `version.py` import stdlib `tomllib` (3.11+). Release builds use Python 3.12.
+`pyproject.toml` declares `requires-python >=3.11` because `config.py` and `version.py` import stdlib `tomllib` (3.11+). Release builds use Python 3.12.
 
 ## Architecture notes
 
