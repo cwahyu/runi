@@ -1,9 +1,8 @@
 # src/runi/version.py
 
 import importlib.metadata
-from pathlib import Path
-
 import tomllib
+from pathlib import Path
 
 
 def get_version() -> str:
